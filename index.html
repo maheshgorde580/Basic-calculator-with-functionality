@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cool Calculator</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+    }
+
+    
+    .cal {
+      width: 320px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .cal:hover {
+      transform: scale(1.03);
+    }
+
+    .disp input {
+      width: 100%;
+      height: 70px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font-size: 2em;
+      text-align: right;
+      padding: 0 15px;
+      letter-spacing: 1px;
+    }
+
+    
+    .pnl {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 15px;
+    }
+
+    
+    button {
+      height: 60px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2em;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+   
+    .op {
+      background: rgba(255, 165, 0, 0.8);
+    }
+
+    .clr {
+      background: rgba(220, 20, 60, 0.8);
+    }
+
+    .eq {
+      background: rgba(0, 200, 83, 0.8);
+      grid-column: span 2;
+    }
+
+    @media (max-width: 400px) {
+      .cal {
+        width: 90%;
+      }
+      button {
+        font-size: 1em;
+        height: 50px;
+      }
+      .disp input {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cal">
+    <div class="disp">
+      <input type="text" id="display" readonly />
+    </div>
+    <div class="pnl">
+      <button class="clr" onclick="fun('ac')">AC</button>
+      <button onclick="fun('c')">C</button>
+      <button class="op" onclick="fun('%')">%</button>
+      <button class="op" onclick="fun('/')">÷</button>
+
+      <button onclick="fun('7')">7</button>
+      <button onclick="fun('8')">8</button>
+      <button onclick="fun('9')">9</button>
+      <button class="op" onclick="fun('*')">×</button>
+
+      <button onclick="fun('4')">4</button>
+      <button onclick="fun('5')">5</button>
+      <button onclick="fun('6')">6</button>
+      <button class="op" onclick="fun('-')">−</button>
+
+      <button onclick="fun('1')">1</button>
+      <button onclick="fun('2')">2</button>
+      <button onclick="fun('3')">3</button>
+      <button class="op" onclick="fun('+')">+</button>
+
+      <button onclick="fun('0')">0</button>
+      <button onclick="fun('00')">00</button>
+      <button onclick="fun('.')">.</button>
+      <button class="eq" onclick="fun('=')">=</button>
+    </div>
+  </div>
+
+  <script>
+    let ipr = document.getElementById("display");
+    let s = "";
+    let k = "";
+    const op = "+-*/%";
+
+    function fun(ch) {
+      if (k == "=" && op.includes(ch)) {
+        s = ipr.value + ch;
+        ipr.value = s;
+      } else if (ch == "ac") {
+        s = "";
+        ipr.value = "";
+      } else if (ch == "c") {
+        s = s.slice(0, -1);
+        ipr.value = s;
+      } else if (ch == "=") {
+        try {
+          ipr.value = eval(s);
+          s = "";
+          k = "=";
+        } catch {
+          ipr.value = "Error";
+          s = "";
+        }
+      } else {
+        s += ch;
+        ipr.value = s;
+      }
+    }
+  </script>
+</body>
+</html>
